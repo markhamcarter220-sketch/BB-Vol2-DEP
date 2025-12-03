@@ -1,0 +1,17 @@
+# render.yaml
+services:
+  - type: web
+    name: bb-masterbaser-backend
+    env: node
+    plan: free
+    buildCommand: "cd backend && npm ci"
+    startCommand: "cd backend && npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: "*"
+  - type: static
+    name: bb-masterbaser-frontend
+    buildCommand: "cd frontend && npm ci && npm run build"
+    staticPublishPath: "frontend/dist"
